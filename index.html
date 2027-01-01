@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="c4e66f587266">
+<meta name="build" content="f2af7899a205">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#7a4a26">
 <title>Que Diêm Thông Minh – Chuyển Một Que Cho Phép Tính Đúng</title>
@@ -218,12 +218,16 @@
     'nha-khoa-hoc-nhi': ['#c6efe2', '🔬', '', 50, 66, 54, '🧪', 'tilt', 90, 72, 34],
     'pho-den-ghi-nho': ['#ffd2a1', '🏮', 'blink', 38, 58, 42, '🏮', 'swing', 80, 66, 48],
     'que-diem': ['#ffe3b0', '🔥', 'pulse', 78, 44, 34, '🧮', '', 50, 80, 42],
+    'che-tao-robot': ['#33475f', '🤖', 'hop', 54, 72, 54, '🔧', 'blink', 94, 38, 28],
     'robot-lap-trinh': ['#cfe0ea', '🤖', 'hop', 54, 72, 54, '⚡', 'blink', 94, 38, 28],
     'rubik-cua-be': ['#ffe0b0', '🧩', 'spin', 60, 62, 54, '✨', 'blink', 92, 34, 26],
     'tham-tu-vuon-thu': ['#d8ecb4', '🦁', '', 50, 74, 50, '🔎', 'drive', 74, 44, 38],
     'thanh-pho-nho': ['#bfe6ff', '🏙️', '', 60, 66, 60, '🚕', 'drive', 60, 96, 24],
     'theu-mot-net': ['#ffd0d8', '🧵', 'tilt', 48, 72, 46, '🪡', 'chop', 84, 46, 38],
     'tho-moc-nhi': ['#f0d0a0', '🪵', '', 56, 82, 46, '🪚', 'drive', 60, 50, 42],
+    'co-ganh': ['#f3cf9a', '♟️', 'hop', 50, 68, 54, '🏮', 'swing', 90, 40, 30],
+    'do-qua-song': ['#aee0ea', '🛶', 'tilt', 60, 82, 54, '🐐', 'hop', 60, 42, 34],
+    'day-thoc-vao-kho': ['#d9ecae', '🧑‍🌾', 'drive', 42, 66, 46, '🌾', 'tilt', 84, 72, 40],
     'tranh-bo-ruong': ['#d4ecaa', '🌾', 'tilt', 48, 68, 54, '🐲', 'hop', 86, 76, 38],
     'tuan-tra-an-toan': ['#ffe39c', '🦺', '', 52, 72, 52, '🔦', 'swing', 90, 50, 34],
     'vuon-rau': ['#cfeeb0', '🥕', 'hop', 44, 72, 44, '🥬', 'tilt', 82, 74, 42],
@@ -1072,7 +1076,7 @@ function edTap(s) {
 }
 function edTry() {
   const ms = masks(), T = { kind: 'eq', cells: P.cells.map((c, i) => ({ t: c.t, m: ms[i] })), m: ed.m, k: ed.k, goal: null }, c = checkPuz(T), v = `${VERB[ed.m]} ${ed.k} que`;
-  if (c.bad === 'read') { ring = { cell: c.q.cell }; say(errLines(c.q), '#ffd0b0'); return sfx.wrong2(); } if (c.bad === 'true') { say(['Phép tính này đúng sẵn rồi', 'đổi vài que cho nó sai đi nhé'], '#ffd0b0'); return sfx.wrong2(); }
+  if (c.bad === 'read') { ring = { cell: c.q.cell }; say(errLines(c.q), '#ffd0b0'); return sfx.wrong2(); } if (c.bad === 'true') { say(['Phép tính này đúng sẵn rồi', 'đổi vài que cho sai đi nhé'], '#ffd0b0'); return sfx.wrong2(); }
   if (c.bad === 'few') { say([`Đề này chỉ cần ${c.j} que là xong`, 'bấm đổi luật nhé'], '#ffd0b0'); return sfx.wrong2(); } if (c.bad) { say([`${v} thì chưa ai giải được`, 'thử đổi một số hoặc đổi luật'], '#ffd0b0'); return sfx.wrong2(); }
   own = { ms, cells: T.cells, m: ed.m, k: ed.k, n: c.n }; app = 'over'; sfx.good(); showCard(`<h2>Đề hay lắm!</h2><p class="eqw">${c.q.txt}</p><p class="sub">${v} là giải được, có ${c.n} cách. Đưa máy cho bạn thử sức nhé!</p><div class="row"><button class="btn" data-act="own">▶ Bạn chơi đề này</button><button class="btn alt" data-act="edit">✏️ Sửa tiếp</button></div><div class="row"><button class="btn ghost small" data-act="menu">☰ Menu</button></div>`);
 }
